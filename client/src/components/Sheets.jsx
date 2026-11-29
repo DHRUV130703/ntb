@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { capabilities, contact, founders, whatWeDo, faqs } from '../content/site.js';
+import { booking, capabilities, contact, founders, whatWeDo, faqs } from '../content/site.js';
 import { useUi } from '../state/ui.jsx';
 import { Button, PlusIcon } from './ui.jsx';
 import { Visual } from './Visuals.jsx';
 
 /* Shared drawer shell: right-side panel on desktop, bottom sheet on mobile. */
-function Drawer({ open, onClose, label, children, wide, resetKey }) {
+function Drawer({ open, onClose, label, children, wide, resetKey, className = '' }) {
   const panel = useRef(null);
   const lastFocus = useRef(null);
 
@@ -48,7 +48,7 @@ function Drawer({ open, onClose, label, children, wide, resetKey }) {
   return (
     <div className={`drawer ${open ? 'is-open' : ''}`} aria-hidden={!open} inert={open ? undefined : ''}>
       <div className="drawer__scrim" onClick={onClose} />
-      <div ref={panel} className={`drawer__panel ${wide ? 'drawer__panel--wide' : ''}`} role="dialog" aria-modal="true" aria-label={label}>
+      <div ref={panel} className={`drawer__panel ${wide ? 'drawer__panel--wide' : ''} ${className}`.trim()} role="dialog" aria-modal="true" aria-label={label}>
         <button className="drawer__close" onClick={onClose} aria-label="Close">
           Close <span aria-hidden="true">[–]</span>
         </button>
@@ -389,6 +389,66 @@ function FounderBody({ id }) {
   );
 }
 
+/* Booking: the Google Calendar appointment page, inside the drawer -------- */
+
+function BookingBody({ preset }) {
+  const { openContact } = useUi();
+  const [pick, setPick] = useState(preset && booking.founders.some((f) => f.id === preset) ? preset : booking.founders[0].id);
+  const [loaded, setLoaded] = useState({});
+  const cal = booking.founders.find((f) => f.id === pick);
+  const person = (id) => founders.find((f) => f.id === id);
+  return (
+    <div className="booking">
+      <div className="booking__head">
+        <h2 className="booking__title">{booking.title}</h2>
+        <p className="booking__lead">{booking.lead}</p>
+      </div>
+      <div className="booking__who" role="tablist" aria-label="Who would you like to talk to?">
+        {booking.founders.map((f) => {
+          const p = person(f.id);
+          return (
+            <button
+              key={f.id}
+              type="button"
+              role="tab"
+              aria-selected={pick === f.id}
+              className={`booking__person ${pick === f.id ? 'is-active' : ''}`}
+              data-accent={f.id === 'dhruv' ? 'periwinkle' : 'terracotta'}
+              onClick={() => setPick(f.id)}
+            >
+              <img src={p?.avatar || p?.photo} alt="" />
+              <span>
+                <b>{p?.name}</b>
+                <small>{f.topic}</small>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className={`booking__frame ${loaded[pick] ? 'is-loaded' : ''}`}>
+        {!loaded[pick] && <span className="booking__loading">Loading available times…</span>}
+        <iframe
+          key={pick}
+          src={cal.embed}
+          title={`Choose a time for a 30-minute call with ${person(pick)?.name ?? 'NOT TO BRAG'}`}
+          onLoad={() => setLoaded((l) => ({ ...l, [pick]: true }))}
+        />
+      </div>
+      <p className="booking__alt">
+        Calendar not loading?{' '}
+        <a href={cal.link} target="_blank" rel="noopener noreferrer">
+          Open it in a new tab
+        </a>{' '}
+        or{' '}
+        <button type="button" className="booking__link" onClick={() => openContact()}>
+          write to us instead
+        </button>
+        .
+      </p>
+    </div>
+  );
+}
+
 export default function Sheets() {
   const { sheet, close } = useUi();
   const type = sheet?.type;
@@ -401,6 +461,9 @@ export default function Sheets() {
       </Drawer>
       <Drawer open={type === 'service'} onClose={close} label="Service details" resetKey={key}>
         {type === 'service' && <ServiceBody key={key} id={sheet.id} />}
+      </Drawer>
+      <Drawer open={type === 'booking'} onClose={close} label="Book a 30-minute call" wide className="drawer__panel--booking">
+        {type === 'booking' && <BookingBody key={key} preset={sheet.founder} />}
       </Drawer>
       <Drawer open={type === 'founder'} onClose={close} label="Founder">
         {type === 'founder' && <FounderBody key={key} id={sheet.id} />}

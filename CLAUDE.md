@@ -23,6 +23,8 @@ in the same turn.
   placeholders until the founders set them; ranges there are suggestions), outreach emails/DMs,
   discovery script, objections, proposal template, pipeline. Pitch deck = Slides artifact
   https://claude.ai/artifact/Qe1X9x4v5g812mcZsGM92i (15 slides, talk track in speaker notes).
+- **Design system + pre-publish checklists** (2026-11-29, founders asked to stop fixing things one by one): [docs/brand/design-system.md](docs/brand/design-system.md). Email gets `out/email/blueprint/qa.mjs` (320–600px, Chromium + WebKit) before any send. Emails are single-column, mobile-first; the gist email is brand-first ("we", founders after the brand).
+- **Booking links** (2026-11-29): Google Calendar appointment schedules, both titled "30-min call with NOT TO BRAG": **Riddhi** https://calendar.app.google/f1NAbgwC3kKV3PAT6 (no Google Meet added on her schedule yet), **Dhruv** https://calendar.app.google/sPUFFT5aAyte8TTG8 (Google Meet). Emails: the sender's calendar goes on "Book a 30-minute call" (`booking_url` per sender in `out/email/blueprint/plays.json`). Website: the closing "Book a 30-minute call" and the floating "Book a call" card open a **booking drawer** with two founder tabs (Riddhi: brand, content & creators; Dhruv: AI, automation & dashboards) and that founder's calendar embedded (`booking` in `content/site.js`, `BookingBody` in `Sheets.jsx`, `openBooking(founder?)` in `state/ui.jsx`; fallbacks: open in new tab / write to us). "Let's Talk" and "Talk to the founders" still open the Contact drawer.
 - Instagram launch posts (teaser, reveal carousel, founders carousel): `out/instagram/post1–3`.
 - Site structure (v2, see "Redesign v2"): **one scrolling page** + a Contact drawer. The copy deck's
   six "pages" become chapters of that page; deep detail lives in drawers, not new pages.
@@ -310,6 +312,14 @@ Commands (from repo root):
 | Strategic Partnerships, Something Else, or none picked | both |
 
 Multiple interests → union of recipients. Reply-To is the enquirer's email.
+
+**Deep links (verified live 2026-11-29, used by the email blueprint):** `nottobrag.app/contact?interest=<topic>`
+(URL-encoded; topics: Creative & Marketing, Creator Collaborations, AI & Automation, Business
+Intelligence, Strategic Partnerships, Something Else) opens the enquiry drawer on step 2 ("Tell us
+a little about it.") with that topic ticked; plain `/contact` starts at step 1; `&creator=1`
+pre-fills the creator-network message; `/#services`, `/#beliefs`, `/#ai`, `/#process`, `/#team`
+scroll to those chapters. The query string is dropped after the drawer opens (no UTM tracking
+survives `/contact`).
 
 Env vars (`server/.env`, see `server/.env.example`): `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
 `SMTP_PASS`, `MAIL_FROM`, `API_PORT` (dev API port, default 8787; `PORT` is only read in production

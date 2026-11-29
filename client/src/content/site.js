@@ -477,6 +477,27 @@ export const v3 = {
   closing: { title: 'Have something in mind?', cta: 'Book a 30-minute call' },
 };
 
+// Google Calendar appointment schedule "30-min call with NOT TO BRAG" (Dhruv's calendar, Google Meet).
+// Opened in the booking drawer; `link` is the short share link for new tabs and emails.
+export const booking = {
+  title: 'Book a 30-minute call',
+  lead: 'Choose who you’d like to talk to, then pick a time that suits you. The invite lands in your inbox.',
+  founders: [
+    {
+      id: 'riddhi',
+      topic: 'Brand, content & creators',
+      embed: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1henkmjoXEQUXBh_zy_7RO0_cPnqEJuU_hnX8_jYkAgHZnjJMFOjSwXxK7dZeSy4axCm5tuGAt?gv=true',
+      link: 'https://calendar.app.google/f1NAbgwC3kKV3PAT6',
+    },
+    {
+      id: 'dhruv',
+      topic: 'AI, automation & dashboards',
+      embed: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1XSQ5j22gnMWac7mNFBqnxykiaHAHb0-uCGCe8osILP7x0b6jr1ZjAwZ6qGwg67oxHO3bjoIY9?gv=true',
+      link: 'https://calendar.app.google/sPUFFT5aAyte8TTG8',
+    },
+  ],
+};
+
 export const story = {
   hero: {
     title: ['Creative thinking. Intelligent technology.', 'Meaningful growth.'],

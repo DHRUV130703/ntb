@@ -5,7 +5,7 @@ import { Button } from './ui.jsx';
 
 /** Bottom-right stack: cookie card (first visit) above a closable "now taking on projects" card. */
 export default function FloatingStack() {
-  const { cookieOpen, setConsent, openContact, sheet } = useUi();
+  const { cookieOpen, setConsent, openBooking, sheet } = useUi();
   const [statusOpen, setStatusOpen] = useState(true);
   const [shown, setShown] = useState(false);
 
@@ -66,7 +66,7 @@ export default function FloatingStack() {
             </span>
             <span className="status__line">{story.status.line}</span>
           </div>
-          <Button variant="glass-dark" onClick={() => openContact()}>
+          <Button variant="glass-dark" onClick={() => openBooking()}>
             {story.status.cta}
           </Button>
         </section>

@@ -24,7 +24,7 @@ async function loadAnalytics() {
 }
 
 export function UiProvider({ children }) {
-  // sheet: null | { type: 'contact', interest?, creator? } | { type: 'service', id } | { type: 'founder', id }
+  // sheet: null | { type: 'booking', founder? } | { type: 'contact', interest?, creator? } | { type: 'service', id } | { type: 'founder', id }
   const [sheet, setSheet] = useState(null);
   const [consent, setConsentState] = useState(readConsent);
   const [cookieOpen, setCookieOpen] = useState(() => !readConsent());
@@ -32,6 +32,7 @@ export function UiProvider({ children }) {
   const openContact = useCallback((opts = {}) => setSheet({ type: 'contact', ...opts }), []);
   const openService = useCallback((id) => setSheet({ type: 'service', id }), []);
   const openFounder = useCallback((id) => setSheet({ type: 'founder', id }), []);
+  const openBooking = useCallback((founder) => setSheet({ type: 'booking', founder }), []);
   const close = useCallback(() => setSheet(null), []);
 
   const setConsent = useCallback((value) => {
@@ -61,8 +62,8 @@ export function UiProvider({ children }) {
   }, [sheet]);
 
   const value = useMemo(
-    () => ({ sheet, openContact, openService, openFounder, close, consent, setConsent, cookieOpen, setCookieOpen }),
-    [sheet, openContact, openService, openFounder, close, consent, setConsent, cookieOpen],
+    () => ({ sheet, openContact, openService, openFounder, openBooking, close, consent, setConsent, cookieOpen, setCookieOpen }),
+    [sheet, openContact, openService, openFounder, openBooking, close, consent, setConsent, cookieOpen],
   );
   return <UiContext.Provider value={value}>{children}</UiContext.Provider>;
 }

@@ -474,13 +474,13 @@ function Founders() {
 /* 8 — Closing ------------------------------------------------------------ */
 
 function Closing() {
-  const { openContact } = useUi();
+  const { openBooking } = useUi();
   return (
     <section className="closing3">
       <Reveal className="wrap closing3__inner">
         <h2 className="closing3__title">{v3.closing.title}</h2>
         <p className="closing3__body">{story.closing.body}</p>
-        <Button variant="dark" onClick={() => openContact()}>
+        <Button variant="dark" onClick={() => openBooking()}>
           {v3.closing.cta}
         </Button>
       </Reveal>
