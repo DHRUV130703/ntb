@@ -58,6 +58,82 @@ Photos: `client/public/images/founders/riddhi.jpg`, `dhruv.jpg` (real photos sup
 7. Copy: confident, human, clear, professional.
 8. Any demo numbers (e.g. the order dashboard on the AI section) must be visibly marked as demo data.
 
+## Touchpoints (everything that carries the brand, as of 2026-11-29)
+
+Everything under `out/` and `docs/sales`, `docs/brand` is **local only** (not committed, not deployed);
+only `client/`, `server/`, `api/`, `docs/website-content.md`, `docs/deploy.md` and this file are in git.
+`.gitignore` ignores `out/email/blueprint/brands.json` and `rendered/` (prospects' names and emails).
+
+| Touchpoint | Where | Status / rules |
+|---|---|---|
+| Website | nottobrag.app (`client/`) | Live. Last push 2026-11-29: booking drawer (`55eeba8`). |
+| Booking | Google Calendar appointment pages (links above) | Live on the site (drawer) and in emails. Dhruv's hours: every day 9am–9pm IST (changed by Dhruv 2026-11-29). Riddhi still needs Google Meet turned on in her schedule. |
+| Contact form | `/api/contact` → founders by topic | Live, Gmail SMTP as dhruv@nottobrag.org. |
+| Pitch deck | Slides artifact (link above) + `out/sales/NTB-Pitch-Deck.pdf` | 15 slides; PDF has clickable icon buttons (mail, call, WhatsApp, site, Instagram) and a redesigned founders page; Content & Social removed from the PDF only. Prices `[₹__]`. |
+| Sales docs | `docs/sales/` | Offers, outreach, call script, objections, proposal template, pipeline. |
+| Pitch emails | `out/email/blueprint/` | See "Email" below. Older one-off samples: `out/email/pitch-*.html`, `recap-after-call.html`. |
+| Email signatures | `out/email/signature-riddhi.html`, `signature-dhruv.html` | For Gmail. Logo/profile exports in `out/ntb-*.png`. |
+| Instagram posts | `out/instagram/` | Coming-soon posters (a/b/c), post1 teaser, post2 6-slide reveal, post3 4-slide founders. Post 2/3 still mention Reels & content (intentional until founders say otherwise). |
+| Founders Reel | `out/instagram/video/` | See "Video" below. |
+| Design system | `docs/brand/design-system.md` | Tokens, components, voice + pre-publish checklist per medium. Add every review fix there. |
+
+### Email (blueprint)
+
+- `node out/email/blueprint/render.mjs <brands.json>` → `rendered/<id>.html`, `.txt`, `payloads.json`
+  (refuses missing fields / leftover `[brackets]`). Then `node out/email/blueprint/qa.mjs` (needs
+  `playwright-core`) must print ALL CLEAN (320/375/414/600px, Chromium + WebKit).
+- Plays (`plays.json`): `creative`, `ai`, `duo`, `recap` use `template.html`; **`gist`** (website
+  intro) uses `template-gist.html`. `{{riddhi_booking_url}}` / `{{dhruv_booking_url}}` are injected for
+  every email; `booking_url` follows the `sender`.
+- **Gist email, final design (founder-approved 2026-11-29, iterated many times):** brand bar →
+  hero "**Not to brag,** but we" + 4 accent chips (build brands / find creators / ship AI agents /
+  make dashboards) + lead line → "Hi {first_name}," + "We're NOT TO BRAG, an independent creative
+  and technology agency in Mumbai." + "We bring brand, creators and practical AI together under one
+  roof, so your story, your audience and the systems behind them work as one." → one link
+  "See more on nottobrag.app →" → "Have something in mind?" + two founder cards (avatar, name,
+  topic, **Book a call with Riddhi / Dhruv** → their own calendar) + "Prefer to write? Tell us what
+  you're building" → "Warmly, The NOT TO BRAG® team" → dark footer (big wordmark + tagline only).
+  **Removed on request, don't bring back:** "I'm Riddhi" voice (brand-first, "we"), What we do
+  list, What we believe band, How we work steps (all versions), outlined tag pills, browser-window
+  tile card, the "Great businesses need more…" statement, footer links/opt-out row. One font
+  (Helvetica/Arial) set inline on every element. The finished sample is
+  `out/email/website-gist-email.html` (+ `.payload.json`); edit the template, re-render, copy.
+- Email layout rules learned: single column, nothing in a fixed row that must fit (iPhone Mail and
+  Gmail ignore media queries), chips wrap, buttons under text, `-webkit-text-size-adjust:100%`.
+- **Sending:** best = open the rendered HTML in Chrome → copy → paste into Gmail from the sender's
+  own inbox (turn off Gmail's signature), send to yourself first. Scripted SMTP would send everything
+  as dhruv@ (Gmail rewrites From unless "Send mail as" is set up). Outreach hygiene: ~15 personal
+  emails/day/founder, DKIM + SPF + DMARC on nottobrag.org, consider a "reply no thanks" line for
+  cold emails (founders removed it from the gist footer).
+
+### Video (founders Reel, 2026-11-29)
+
+- Final: `out/instagram/video/NTB-founders-video-edited.mp4` (1080×1920, 30fps, 69s, -14 LUFS,
+  true peak ≈ -1.3 dBTP) + `NTB-founders-video.srt`. Editable project: `out/instagram/video/project/`
+  (README inside). Source `~/Downloads/IMG_5247.MP4` (iPhone HLG HDR, already cut into 4 clips).
+- Speakers: Dhruv left, Riddhi right. Transcript is the small Whisper model + hand fixes; founders
+  confirmed "brands **aren't** using AI to their potential" (~38s). Subtitle wording "let them come
+  to life" (~57s) is shortened from speech.
+- **Founder-approved look:** word-by-word subtitles (Figtree 850, cream with ink outline, active
+  word in an accent pill: terracotta intro → pink creators → periwinkle AI → green ending), placed
+  low (top 1460px) under mics/hands; "NOT TO BRAG" never splits. Name tags at the start; NTB stamp
+  on "NOT TO BRAG". **Ending "absolutely banging", keep as is:** "…bragging 😌" sticker → end card
+  "Not to brag, but we'd love to hear you." (nottobrag.app · link pinned in the comments) → logo
+  slam at 66.95s (dark scrim, NTB mark falls in, flash, burst lines, 0.4s camera shake, low thud)
+  + "NOT TO BRAG®" + 4 colour bars under "See you, bye".
+- Money gag 15.73–17.17s: the source's green-screen notes are replaced by a freeze on the last
+  clean frame + slow push-in + soft tint, green sticker "for the money, obviously 💸", ₹ coins
+  bursting up from the sticker (above heads, never over faces); meme audio kept.
+- **Removed on request, don't add back:** 23+23 sticker, ✨ 😂 🤖 emoji, creators/brands/AI chips,
+  chapter labels, keyword pills, extra burst lines, the warm colour grade. Rule: subtitles carry the
+  video; animation only at the brand moments and the ending.
+- Colour: no HDR conversion grade; plain SDR + `eq=brightness=-0.03` (close to the original, a touch
+  dimmer). Export chain: `fps=30` → `freezeframes` (472–515 ← 471) + `zoompan` push-in →
+  `eq=brightness=-0.03` → scale 1112×1978 + crop with shake 67.11–67.5s → overlay PNGs; audio
+  `loudnorm` (two-pass values in the project) + thud at 67.08s + `alimiter`.
+- Caption options for the post were drafted (pick: "Not to brag, but we just started a company
+  called NOT TO BRAG"); no claims, no social-media-management mention.
+
 ## Redesign v2 — spec (status: APPROVED and BUILT 2026-11-21)
 
 Code map: `client/src/pages/Home.jsx` (all chapters), `components/Nav.jsx` (glass groups +
@@ -299,7 +375,7 @@ Commands (from repo root):
   Sender is dhruv@nottobrag.org via Gmail SMTP with an App Password. If sending breaks, run
   `npm run verify-smtp -w server` (reads server/.env) to test the login locally.
 
-- Live on https://nottobrag.app: v3 + v5 hero + mobile pass (pushed 2026-11-23).
+- Live on https://nottobrag.app: v3 + v5 hero + mobile pass (2026-11-23), v6 services/founders/hamburger + footer icons + phone fixes (2026-11-26/27), booking drawer (2026-11-29).
 - No portfolio projects yet. Pending from founders: company LinkedIn URL, real projects,
   analytics yes/no (decides the cookie banner).
 
