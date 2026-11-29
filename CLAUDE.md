@@ -71,6 +71,7 @@ only `client/`, `server/`, `api/`, `docs/website-content.md`, `docs/deploy.md` a
 | Contact form | `/api/contact` → founders by topic | Live, Gmail SMTP as dhruv@nottobrag.org. |
 | Pitch deck | Slides artifact (link above) + `out/sales/NTB-Pitch-Deck.pdf` | 15 slides; PDF has clickable icon buttons (mail, call, WhatsApp, site, Instagram) and a redesigned founders page; Content & Social removed from the PDF only. Prices `[₹__]`. |
 | Sales docs | `docs/sales/` | Offers, outreach, call script, objections, proposal template, pipeline. |
+| **Email kit** (2026-11-29) | **nottobrag.app/mail-kit** (unlisted, `noindex`, not linked anywhere) | Both founders use it from any browser: type first name + brand (and edit any line), live preview at desktop/phone width, founder cards Both / Riddhi / Dhruv, toggles for the site link and "Prefer to write?" line, then **Copy email** → paste into Gmail, **Copy subject**, or **Download .html**. Inputs remembered per browser (localStorage `ntb-mailkit`). Sends nothing itself. Code: `client/src/mailkit/` (`MailKit.jsx`, `build.js`, `mailkit.css`), lazy-loaded standalone route in `App.jsx` (no nav/footer/cookie card). In text boxes `{brand}` / `{first_name}` insert values and `**word**` makes bold. |
 | Pitch emails | `out/email/blueprint/` | See "Email" below. Older one-off samples: `out/email/pitch-*.html`, `recap-after-call.html`. |
 | Email signatures | `out/email/signature-riddhi.html`, `signature-dhruv.html` | For Gmail. Logo/profile exports in `out/ntb-*.png`. |
 | Instagram posts | `out/instagram/` | Coming-soon posters (a/b/c), post1 teaser, post2 6-slide reveal, post3 4-slide founders. Post 2/3 still mention Reels & content (intentional until founders say otherwise). |
@@ -83,7 +84,9 @@ only `client/`, `server/`, `api/`, `docs/website-content.md`, `docs/deploy.md` a
   (refuses missing fields / leftover `[brackets]`). Then `node out/email/blueprint/qa.mjs` (needs
   `playwright-core`) must print ALL CLEAN (320/375/414/600px, Chromium + WebKit).
 - Plays (`plays.json`): `creative`, `ai`, `duo`, `recap` use `template.html`; **`gist`** (website
-  intro) uses `template-gist.html`. `{{riddhi_booking_url}}` / `{{dhruv_booking_url}}` are injected for
+  intro) uses **`client/src/mailkit/gist-template.html`**, the single source shared with the email kit
+  (variables `close_title`, `close_text`, `team_name`, `show_site_link`, `show_riddhi`, `show_dhruv`,
+  `show_write`). Change the gist design there; the kit picks it up on the next deploy. `{{riddhi_booking_url}}` / `{{dhruv_booking_url}}` are injected for
   every email; `booking_url` follows the `sender`.
 - **Gist email, final design (founder-approved 2026-11-29, iterated many times):** brand bar →
   hero "**Not to brag,** but we" + 4 accent chips (build brands / find creators / ship AI agents /

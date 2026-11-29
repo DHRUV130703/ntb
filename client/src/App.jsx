@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { UiProvider, useUi } from './state/ui.jsx';
 import Nav from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
@@ -8,6 +8,9 @@ import Sheets from './components/Sheets.jsx';
 import RouteEffects from './components/RouteEffects.jsx';
 import Home from './pages/Home.jsx';
 import NotFound from './pages/NotFound.jsx';
+
+// Internal email kit (unlisted, noindex): loaded only when someone opens /mail-kit.
+const MailKit = lazy(() => import('./mailkit/MailKit.jsx'));
 
 // v1 had separate pages. They now point into chapters of the single page.
 const LEGACY = {
@@ -30,6 +33,13 @@ function ContactRoute() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname.replace(/\/$/, '') === '/mail-kit')
+    return (
+      <Suspense fallback={null}>
+        <MailKit />
+      </Suspense>
+    );
   return (
     <UiProvider>
       <a className="skip-link" href="#main">
